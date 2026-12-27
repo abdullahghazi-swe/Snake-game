@@ -1,0 +1,49 @@
+# =========================
+# CMake build directories
+# =========================
+build/
+cmake-build-*/
+
+# =========================
+# CMake generated files
+# =========================
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Generated build-system files
+build.ninja
+.ninja_deps
+.ninja_log
+Makefile
+
+# =========================
+# Compiled files
+# =========================
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+
+# =========================
+# Debug artifacts
+# =========================
+*.pdb
+*.ilk
+*.dSYM/
+
+# =========================
+# VS Code
+# =========================
+.vscode/*
+!.vscode/extensions.json
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
