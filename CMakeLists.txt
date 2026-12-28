@@ -4,6 +4,7 @@ project(snake)
 
 add_executable(snake 
     src/main.cpp
+    src/input.cpp
     src/snake.cpp
 )
 
