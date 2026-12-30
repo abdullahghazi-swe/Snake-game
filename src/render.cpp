@@ -2,13 +2,10 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 #include "symbols.hpp"
+#include "render.hpp"
 
 using namespace std;
 using namespace Symbols;
-struct Size {
-    int height;
-    int width;
-};
 
 Size DEFAULT_SIZE = {25, 80};
 
@@ -29,13 +26,22 @@ Size get_terminal_size() {
     return t;
 }
 
+void hide_cursor() {
+    cout << ESC << BRACKET << "?25l";
+}
+
 void set_board_size() {
     Size terminal = get_terminal_size();
     board.height = min(terminal.height -2, DEFAULT_SIZE.height);
     board.width = min((terminal.width / 2) -2, DEFAULT_SIZE.width);
 }
 
+void print_on_cell(char ch, int x, int y) {
+    cout << ESC << BRACKET << y << SEMI << x * 2 << H_CHAR << ch << SPACE;
+}
+
 void init_board() {
+    hide_cursor();
     set_board_size();
     cout << ESC << BRACKET << H_CHAR;
     for (int col = 1; col <= board.width + 2; col++) {
@@ -56,11 +62,15 @@ void init_board() {
     cout.flush();
 }
 
-void hide_cursor() {
-    cout << ESC << BRACKET << "?25l";
+void render_snake(deque<Position>& snake) {
+    print_on_cell(HEAD, snake[0].x, snake[0].y);
+    for (int i = 1; i < snake.size(); i++) {
+        print_on_cell(BODY, snake[i].x, snake[i].y);
+    }
 }
 
-void show_cursor() {
+void restore_cursor() {
+    cout << ESC << BRACKET << board.height+3 << SEMI << 1 << H_CHAR;
     cout << ESC << BRACKET << "?25h";
 }
 

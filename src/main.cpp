@@ -1,7 +1,7 @@
 #include <iostream>
 
 #include "input.hpp"
-#include "render.hpp"
+#include "game.hpp"
 
 using namespace std;
 
@@ -9,7 +9,7 @@ int main() {
 
     init_input();
     
-    init_board();
+    init_game();
     
     reset_input();
 }
